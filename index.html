@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta para ti ✨</title> 
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#FFDEE9;
+      --bg2:#B5FFFC;
+      --card:#ffffffcc;
+      --accent:#ff6b81;
+      --muted:#6b6b6b;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+    .scene{
+      width:100%;max-width:900px;background:linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,255,255,0.95));
+      border-radius:18px;padding:28px;box-shadow:0 20px 40px rgba(15,15,15,0.12);position:relative;overflow:hidden
+    }
+    header{display:flex;gap:18px;align-items:center}
+    .heart{
+      width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#ff8aa2);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-family:'Great Vibes',cursive;box-shadow:0 8px 18px rgba(255,107,129,0.28);
+    }
+    h1{margin:0;font-size:28px;color:#222}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .card{
+      margin-top:20px;background:var(--card);border-radius:14px;padding:22px;min-height:260px;position:relative;overflow:hidden;
+      padding-right: 240px; /* espacio para video y foto */
+    }
+    .texto{
+      white-space:pre-wrap;
+      font-size:18px;
+      line-height:1.6;
+      color:#222;
+      max-width:720px;
+      /* padding-right:220px; no necesario, ya en .card */
+      min-height: 180px;
+    }
+    .meta{
+      margin-top:18px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      /* botones normales */
+    }
+    .btn{background:transparent;border:2px solid var(--accent);padding:8px 14px;border-radius:12px;font-weight:600;cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+
+    .hearts{position:absolute;inset:0;pointer-events:none}
+    .hearts i{position:absolute;animation:floatUp linear infinite}
+    @keyframes floatUp{
+      0%{transform:translateY(60vh) scale(0.7);opacity:0}
+      10%{opacity:1}
+      100%{transform:translateY(-20vh) scale(1.1);opacity:0}
+    }
+
+    footer{margin-top:16px;color:var(--muted);font-size:14px}
+
+    /* Video en esquina superior derecha */
+    #videoEspecial {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 180px;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+
+    /* Foto en esquina inferior derecha */
+    #fotoEspecial {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      margin: 0;
+      z-index: 11;
+    }
+
+    /* Texto "Con cariño" debajo de la foto */
+    #textoConCarino {
+      position: absolute;
+      bottom: -28px;
+      right: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 11;
+      background: var(--card);
+      padding: 2px 6px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* Ajustes móviles */
+    @media (max-width:520px){
+      .heart{width:56px;height:56px;font-size:28px}
+      .scene{padding:18px}
+      .card{
+        padding-right: 0;
+        min-height: auto;
+      }
+      #videoEspecial{
+        position: static;
+        display: block !important;
+        margin: 10px auto;
+        width: 100%;
+        max-width: 300px;
+        z-index: auto;
+      }
+      #fotoEspecial {
+        position: static;
+        width: 140px;
+        height: 140px;
+        margin: 10px auto 0;
+        display: block;
+        box-shadow: none;
+      }
+      #textoConCarino {
+        position: static;
+        background: none;
+        padding: 0;
+        margin: 6px auto 0;
+        text-align: center;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" role="main">
+    <header>
+      <div class="heart">❤</div>
+      <div>
+        <h1>Para ti, MI PRINCESITA HERMOSHAAAA </h1>
+        <p class="lead">Guarda este enlace y ábrelo cuando quieras sonreír y acordarte del hombre que te ama muchisimo.....
+        TE LA DEDICO MI AMOOOOR  :)</p>
+      </div>
+    </header>
+
+    <div class="card">
+      <!-- Video oculto inicialmente -->
+      <video id="videoEspecial" src="miprincesa.mp4" autoplay muted loop></video>
+
+      <div class="texto" id="texto"></div>
+
+      <div class="meta">
+        <button class="btn" id="btnLeer">Abrir carta</button>
+        <button class="btn" id="btnReiniciar" style="display:none">Volver a leer</button>
+        <div style="flex:1"></div>
+      </div>
+
+      <img id="fotoEspecial" src="mibebe.jpeg" alt="Foto especial">
+      <div id="textoConCarino">Con cariño, <strong>tu persona favorita</strong></div>
+
+      <footer>Pista: siempre guardarlo mi amor que es con mucho amor y cariño mi princesita . ❤️</footer>
+      <div class="hearts" id="hearts"></div>
+
+      <!-- Música de fondo -->
+      <audio id="musicaFondo" src="ellaesminovia.mp3" loop></audio>
+    </div>
+  </div>
+
+  <script>
+    const mensaje = `Mi amor dindo,
+
+Desde el primer día que te conoci sabía que queria estar contigo y pasar momentos felices con mi princesa, y quiero guardar esa sonrisa como me ves, que es con mucho amor, quiero guardarlo siempre para miiii, cada cosa bonita que me haces sentir soy feliz amorcito porque tuve ese previlegio de estar contigo y ya no pienso dejarte mi vida hermosha para que lo sepas amor de mi vida, mi reina me gusta que siempre estes alegre amor de mi vida me gusta verte sonreir aunque no lo vea si lo siento mi amor dindo, espero que seas feliz conmigo y te sientas comoda mujer mia, gracias por siempre estar ahí mi reina te amuuuu mucho mi amor.
+
+Quiero que este mensaje sea un recordatorio tierno: soy tuyo, y tú eres mi lugar feliz mi amor dindo,Gracias por cada momento, por cada sueño compartido y por hacer que lo cotidiano se sienta extraordinario.
+
+Te amo mucho mi cosita hermosha demasiado mi amor dindoooo
+
+— Con todo mi cariño.`;
+
+    const textoEl = document.getElementById('texto');
+    const btn = document.getElementById('btnLeer');
+    const btnRein = document.getElementById('btnReiniciar');
+    const heartsContainer = document.getElementById('hearts');
+    const fotoEspecial = document.getElementById('fotoEspecial');
+    const videoEspecial = document.getElementById('videoEspecial');
+    const musica = document.getElementById('musicaFondo');
+
+    let floatingInterval;
+
+    function typeWriter(text, target, delay=24){
+      target.textContent = '';
+      let i = 0;
+      const interval = setInterval(()=>{
+        target.textContent += text[i];
+        i++;
+        if(i >= text.length){
+          clearInterval(interval);
+          btnRein.style.display = 'inline-block';
+        }
+      }, delay);
+    }
+
+    function spawnFloating(symbols, perBatch, intervalTime){
+      if(floatingInterval) clearInterval(floatingInterval);
+      floatingInterval = setInterval(()=>{
+        for(let i=0;i<perBatch;i++){
+          const el = document.createElement('i');
+          el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+          const size = 18 + Math.random()*26;
+          el.style.fontSize = size + 'px';
+          el.style.left = (Math.random()*100) + '%';
+          el.style.animationDuration = (6 + Math.random()*6) + 's';
+          el.style.opacity = 0.9 - Math.random()*0.5;
+          if(el.textContent === '❤'){
+            el.style.color = 'red';
+          }
+          el.style.transform = `translateY(0) scale(${0.8+Math.random()*0.6})`;
+          heartsContainer.appendChild(el);
+          setTimeout(()=> el.remove(), 12000);
+        }
+      }, intervalTime);
+    }
+
+    function spawnHearts(){
+      spawnFloating(['❤','🌻'], 1, 300);
+    }
+
+    function spawnInitialSunflowers(){
+      spawnFloating(['🌻'], 1, 200);
+    }
+
+    btn.addEventListener('click', ()=>{
+      typeWriter(mensaje, textoEl, 20);
+      btn.style.display = 'none';
+      fotoEspecial.style.display = 'none';
+      videoEspecial.style.display = 'block';
+      spawnHearts();
+
+      musica.play();
+    });
+
+    btnRein.addEventListener('click', ()=>{
+      btn.style.display = 'inline-block';
+      btnRein.style.display = 'none';
+      textoEl.textContent = '';
+      heartsContainer.innerHTML = '';
+      fotoEspecial.style.display = 'block';
+      videoEspecial.style.display = 'none';
+      spawnInitialSunflowers();
+
+      musica.pause();
+      musica.currentTime = 0;
+    });
+
+    if(location.search.includes('auto=1')){
+      typeWriter(mensaje, textoEl, 12);
+      btn.style.display = 'none';
+      fotoEspecial.style.display = 'none';
+      videoEspecial.style.display = 'block';
+      spawnHearts();
+
+      musica.play();
+    } else {
+      spawnInitialSunflowers();
+    }
+  </script>
+</body>
+</html>
